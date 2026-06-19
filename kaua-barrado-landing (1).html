@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kauã Barrado — Designer Gráfico</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --blue-deep: #0f1a8c;
+    --blue-royal: #1a2adb;
+    --blue-mid: #2a3be8;
+    --purple: #5b21b6;
+    --purple-dark: #3b0f7a;
+    --green: #22c55e;
+    --green-dark: #16a34a;
+    --white: #ffffff;
+    --gray-light: #f0f0f8;
+    --gray-mid: #9ca3af;
+    --text-body: #e2e8f0;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #080c2e;
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(8, 12, 46, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+
+  .nav-logo {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 1.15rem;
+    letter-spacing: 0.04em;
+    color: var(--white);
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--green); }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.9rem;
+    color: var(--gray-mid);
+    text-decoration: none;
+    transition: color 0.2s;
+    font-weight: 500;
+  }
+  .nav-links a:hover { color: var(--white); }
+
+  .nav-cta {
+    background: var(--green);
+    color: #fff !important;
+    padding: 0.55rem 1.4rem;
+    border-radius: 6px;
+    font-weight: 700 !important;
+    font-size: 0.88rem !important;
+    transition: background 0.2s, transform 0.15s !important;
+  }
+  .nav-cta:hover { background: var(--green-dark) !important; transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 7rem 5vw 4rem;
+    position: relative;
+    overflow: hidden;
+    gap: 2rem;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 80% at 80% 50%, rgba(26,42,219,0.38) 0%, transparent 70%),
+                radial-gradient(ellipse 50% 60% at 20% 80%, rgba(91,33,182,0.3) 0%, transparent 70%),
+                linear-gradient(135deg, #080c2e 0%, #0d1259 60%, #1a0a4a 100%);
+  }
+
+  .hero-grid-lines {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(26,42,219,0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(26,42,219,0.08) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-content { position: relative; z-index: 2; }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(34, 197, 94, 0.12);
+    border: 1px solid rgba(34, 197, 94, 0.3);
+    border-radius: 100px;
+    padding: 0.35rem 1rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--green);
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--green);
+    animation: pulse-dot 2s infinite;
+  }
+
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  .hero h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 .highlight {
+    background: linear-gradient(90deg, #22c55e, #4ade80);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    color: var(--text-body);
+    line-height: 1.7;
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--green);
+    color: white;
+    padding: 0.85rem 2rem;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 1rem;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    box-shadow: 0 4px 24px rgba(34, 197, 94, 0.35);
+  }
+
+  .btn-primary:hover {
+    background: var(--green-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(34, 197, 94, 0.45);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: transparent;
+    color: white;
+    padding: 0.85rem 2rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    text-decoration: none;
+    border: 1.5px solid rgba(255,255,255,0.25);
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .btn-secondary:hover {
+    border-color: rgba(255,255,255,0.6);
+    background: rgba(255,255,255,0.05);
+  }
+
+  /* Hero image side */
+  .hero-image-side {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+  }
+
+  .hero-image-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+  }
+
+  .hero-photo-placeholder {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background: linear-gradient(160deg, rgba(26,42,219,0.5), rgba(91,33,182,0.5));
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-pen-icon {
+    font-size: 7rem;
+    opacity: 0.15;
+    position: absolute;
+    bottom: -1rem;
+    right: -1rem;
+  }
+
+  .hero-photo-text {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 1.6rem;
+    text-align: center;
+    line-height: 1.2;
+    z-index: 1;
+  }
+
+  .hero-photo-sub {
+    font-size: 0.9rem;
+    color: var(--text-body);
+    margin-top: 0.5rem;
+    z-index: 1;
+  }
+
+  /* Floating badge */
+  .float-badge {
+    position: absolute;
+    background: rgba(8,12,46,0.9);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 0.75rem 1.1rem;
+    backdrop-filter: blur(8px);
+  }
+
+  .float-badge-1 { top: 10%; left: -10%; }
+  .float-badge-2 { bottom: 18%; right: -12%; }
+
+  .float-badge .num {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 1.4rem;
+    color: var(--green);
+  }
+  .float-badge .label { font-size: 0.75rem; color: var(--gray-mid); }
+
+  /* ── STATS BAR ── */
+  .stats-bar {
+    position: relative;
+    z-index: 2;
+    background: rgba(255,255,255,0.04);
+    border-top: 1px solid rgba(255,255,255,0.07);
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    padding: 2.5rem 5vw;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    text-align: center;
+  }
+
+  .stat-item .num {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 2.5rem;
+    color: var(--green);
+    line-height: 1;
+    margin-bottom: 0.35rem;
+  }
+  .stat-item .desc {
+    font-size: 0.9rem;
+    color: var(--gray-mid);
+    font-weight: 500;
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 5rem 5vw; position: relative; }
+
+  .section-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin-bottom: 1.2rem;
+  }
+
+  .section-body {
+    color: var(--text-body);
+    font-size: 1.05rem;
+    line-height: 1.75;
+    max-width: 600px;
+  }
+
+  /* ── ABOUT ── */
+  .about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .about-visual {
+    background: linear-gradient(135deg, rgba(26,42,219,0.2), rgba(91,33,182,0.2));
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px;
+    padding: 3rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .skill-tag {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 1rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--white);
+    text-align: center;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .skill-tag:hover {
+    background: rgba(34, 197, 94, 0.1);
+    border-color: rgba(34, 197, 94, 0.3);
+  }
+  .skill-tag .icon { font-size: 1.5rem; display: block; margin-bottom: 0.4rem; }
+
+  /* ── SERVICES ── */
+  .services-bg { background: rgba(255,255,255,0.02); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .service-card {
+    background: linear-gradient(135deg, rgba(26,42,219,0.15), rgba(91,33,182,0.1));
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 2rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .service-card:hover {
+    border-color: rgba(34,197,94,0.35);
+    transform: translateY(-4px);
+  }
+
+  .service-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    display: block;
+    width: 52px;
+    height: 52px;
+    background: rgba(34, 197, 94, 0.12);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .service-card h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    margin-bottom: 0.6rem;
+    letter-spacing: -0.01em;
+  }
+
+  .service-card p {
+    font-size: 0.92rem;
+    color: var(--text-body);
+    line-height: 1.65;
+  }
+
+  /* ── PORTFOLIO ── */
+  .portfolio-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+  }
+
+  .portfolio-item {
+    aspect-ratio: 1;
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    background: linear-gradient(135deg, rgba(26,42,219,0.4), rgba(91,33,182,0.4));
+    border: 1px solid rgba(255,255,255,0.06);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s;
+  }
+
+  .portfolio-item:hover { transform: scale(1.02); }
+  .portfolio-item:nth-child(1) { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; min-height: 260px; }
+
+  .portfolio-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(8,12,46,0.7);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.2s;
+    padding: 1rem;
+    text-align: center;
+  }
+
+  .portfolio-item:hover .portfolio-overlay { opacity: 1; }
+
+  .portfolio-category {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--green);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.4rem;
+  }
+
+  .portfolio-name {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 0.95rem;
+  }
+
+  .portfolio-inner-text {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 0.9rem;
+    text-align: center;
+    color: rgba(255,255,255,0.15);
+    padding: 1rem;
+    line-height: 1.3;
+  }
+
+  /* Color variety for portfolio items */
+  .pi-1 { background: linear-gradient(135deg, #1a1a6b 0%, #d13030 100%); }
+  .pi-2 { background: linear-gradient(135deg, #1a1a6b 0%, #c8a226 100%); }
+  .pi-3 { background: linear-gradient(135deg, #0a4a2e 0%, #1a6b3a 100%); }
+  .pi-4 { background: linear-gradient(135deg, #1a2adb 0%, #5b21b6 100%); }
+  .pi-5 { background: linear-gradient(135deg, #1a1040 0%, #5b21b6 100%); }
+  .pi-6 { background: linear-gradient(135deg, #0a0a20 0%, #1a2adb 100%); }
+  .pi-7 { background: linear-gradient(135deg, #2a1a00 0%, #c8a226 100%); }
+
+  /* ── PRICING ── */
+  .pricing-bg { background: rgba(255,255,255,0.02); }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+    margin-top: 3rem;
+  }
+
+  .plan-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 2rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.2s, transform 0.2s;
+    position: relative;
+  }
+
+  .plan-card:hover { transform: translateY(-4px); border-color: rgba(255,255,255,0.18); }
+
+  .plan-card.featured {
+    border-color: var(--green);
+    background: linear-gradient(160deg, rgba(34,197,94,0.08), rgba(26,42,219,0.15));
+  }
+
+  .plan-badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--green);
+    color: white;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.3rem 0.9rem;
+    border-radius: 100px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .plan-name {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 1rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 0.5rem;
+  }
+
+  .plan-tagline {
+    font-size: 0.88rem;
+    color: var(--gray-mid);
+    margin-bottom: 1.5rem;
+    line-height: 1.5;
+  }
+
+  .plan-divider {
+    height: 1px;
+    background: rgba(255,255,255,0.07);
+    margin-bottom: 1.5rem;
+  }
+
+  .plan-features {
+    list-style: none;
+    flex: 1;
+    margin-bottom: 2rem;
+  }
+
+  .plan-features li {
+    font-size: 0.88rem;
+    color: var(--text-body);
+    padding: 0.45rem 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    line-height: 1.45;
+  }
+
+  .plan-features li::before {
+    content: '✓';
+    color: var(--green);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .plan-cta {
+    display: block;
+    text-align: center;
+    padding: 0.85rem;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    text-decoration: none;
+    transition: all 0.2s;
+    border: 1.5px solid rgba(255,255,255,0.2);
+    color: white;
+  }
+
+  .plan-cta:hover {
+    background: rgba(255,255,255,0.08);
+    border-color: rgba(255,255,255,0.4);
+  }
+
+  .plan-cta.cta-green {
+    background: var(--green);
+    border-color: var(--green);
+  }
+
+  .plan-cta.cta-green:hover {
+    background: var(--green-dark);
+    border-color: var(--green-dark);
+  }
+
+  /* ── PROCESS ── */
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+    position: relative;
+  }
+
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    top: 28px;
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(34,197,94,0.3), transparent);
+    z-index: 0;
+  }
+
+  .process-step { position: relative; z-index: 1; text-align: center; }
+
+  .step-num {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue-royal), var(--purple));
+    border: 2px solid rgba(34,197,94,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 1.1rem;
+    margin: 0 auto 1.25rem;
+  }
+
+  .step-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .step-body { font-size: 0.88rem; color: var(--gray-mid); line-height: 1.6; }
+
+  /* ── CTA SECTION ── */
+  .cta-section {
+    text-align: center;
+    background: linear-gradient(135deg, rgba(26,42,219,0.3), rgba(91,33,182,0.3));
+    border-top: 1px solid rgba(255,255,255,0.08);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    padding: 6rem 5vw;
+  }
+
+  .cta-section h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    letter-spacing: -0.02em;
+    margin-bottom: 1.2rem;
+    line-height: 1.1;
+  }
+
+  .cta-section p {
+    color: var(--text-body);
+    font-size: 1.1rem;
+    max-width: 520px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.7;
+  }
+
+  .cta-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: #25D366;
+    color: white;
+    padding: 1rem 2.2rem;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 1.05rem;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    box-shadow: 0 4px 24px rgba(37, 211, 102, 0.35);
+  }
+
+  .btn-whatsapp:hover {
+    background: #1ebe58;
+    transform: translateY(-2px);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 3rem 5vw;
+    border-top: 1px solid rgba(255,255,255,0.07);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-logo {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 1.05rem;
+    color: var(--white);
+  }
+
+  .footer-logo span { color: var(--green); }
+
+  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-links a { font-size: 0.88rem; color: var(--gray-mid); text-decoration: none; }
+  .footer-links a:hover { color: var(--white); }
+
+  .footer-copy { font-size: 0.82rem; color: var(--gray-mid); }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; text-align: center; padding: 6rem 5vw 3rem; }
+    .hero-image-side { order: -1; }
+    .hero-desc { max-width: 100%; }
+    .hero-actions { justify-content: center; }
+    .about { grid-template-columns: 1fr; }
+    .pricing-grid { grid-template-columns: repeat(2, 1fr); }
+    .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+    .portfolio-item:nth-child(1) { grid-column: span 1; grid-row: span 1; }
+    .process-steps { grid-template-columns: repeat(2, 1fr); }
+    .nav-links { display: none; }
+  }
+
+  @media (max-width: 600px) {
+    .stats-bar { grid-template-columns: 1fr; gap: 1.5rem; }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .portfolio-grid { grid-template-columns: 1fr; }
+    .process-steps { grid-template-columns: 1fr; }
+    .process-steps::before { display: none; }
+    footer { flex-direction: column; text-align: center; }
+    .footer-links { justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">KAUÂ <span>BARRADO</span></a>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#portfolio">Portfólio</a></li>
+    <li><a href="#pacotes">Pacotes</a></li>
+    <li><a href="https://wa.me/5511937631022" class="nav-cta">Solicitar Orçamento</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-lines"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">Disponível para novos projetos</div>
+    <h1>
+      Design que<br>
+      <span class="highlight">converte</span><br>
+      e impacta.
+    </h1>
+    <p class="hero-desc">
+      Sou Kauã Barrado, designer gráfico com mais de 4 anos transformando marcas em identidades visuais poderosas — do post para redes sociais até identidade visual completa.
+    </p>
+    <div class="hero-actions">
+      <a href="https://wa.me/5511937631022" class="btn-primary">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        Falar no WhatsApp
+      </a>
+      <a href="#portfolio" class="btn-secondary">
+        Ver Portfólio →
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-image-side">
+    <div class="hero-image-wrapper">
+      <div class="hero-photo-placeholder">
+        <svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" style="opacity:0.6">
+          <path d="M60 15 L75 50 L60 65 L45 50 Z" fill="white"/>
+          <rect x="50" y="65" width="20" height="15" rx="2" fill="white"/>
+          <circle cx="60" cy="60" r="8" fill="#1a2adb"/>
+          <line x1="60" y1="20" x2="35" y2="45" stroke="white" stroke-width="3"/>
+          <circle cx="35" cy="45" r="5" fill="none" stroke="white" stroke-width="2.5"/>
+          <line x1="60" y1="20" x2="85" y2="45" stroke="white" stroke-width="3"/>
+          <circle cx="85" cy="45" r="5" fill="none" stroke="white" stroke-width="2.5"/>
+          <rect x="38" y="38" width="10" height="10" fill="none" stroke="white" stroke-width="2.5"/>
+          <rect x="72" y="38" width="10" height="10" fill="none" stroke="white" stroke-width="2.5"/>
+          <rect x="53" y="10" width="14" height="14" fill="none" stroke="white" stroke-width="2.5"/>
+        </svg>
+        <p class="hero-photo-text">DESIGNER<br>GRÁFICO</p>
+        <p class="hero-photo-sub">Kauã Barrado</p>
+      </div>
+
+      <div class="float-badge float-badge-1">
+        <div class="num">+3.000</div>
+        <div class="label">Projetos entregues</div>
+      </div>
+
+      <div class="float-badge float-badge-2">
+        <div class="num">+100</div>
+        <div class="label">Clientes satisfeitos</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-item reveal">
+    <div class="num">+3.000</div>
+    <div class="desc">Projetos entregues</div>
+  </div>
+  <div class="stat-item reveal">
+    <div class="num">+100</div>
+    <div class="desc">Clientes satisfeitos</div>
+  </div>
+  <div class="stat-item reveal">
+    <div class="num">+4 anos</div>
+    <div class="desc">De experiência no mercado</div>
+  </div>
+</div>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="about">
+    <div class="reveal">
+      <div class="section-label">Sobre mim</div>
+      <h2 class="section-title">Design com propósito, estratégia e resultado.</h2>
+      <p class="section-body">
+        Sou especializado em CorelDRAW, atuando na criação de artes visuais para redes sociais, materiais impressos e identidade visual. Meu trabalho é focado em desenvolver designs funcionais, organizados e visualmente fortes, sempre alinhados ao objetivo do cliente.
+      </p>
+      <br>
+      <p class="section-body">
+        Atendo desde pequenos negócios até projetos personalizados, sempre com atenção aos detalhes, prazos e qualidade final. Busco entender cada projeto de forma estratégica para entregar soluções que comuniquem com clareza e profissionalismo.
+      </p>
+    </div>
+
+    <div class="about-visual reveal">
+      <div class="skill-tag">
+        <span class="icon">🎨</span>
+        Identidade Visual
+      </div>
+      <div class="skill-tag">
+        <span class="icon">📱</span>
+        Redes Sociais
+      </div>
+      <div class="skill-tag">
+        <span class="icon">🖨️</span>
+        Material Impresso
+      </div>
+      <div class="skill-tag">
+        <span class="icon">✏️</span>
+        CorelDRAW Expert
+      </div>
+      <div class="skill-tag">
+        <span class="icon">📄</span>
+        Flyers & Cartazes
+      </div>
+      <div class="skill-tag">
+        <span class="icon">💼</span>
+        Cartão de Visita
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section id="servicos" class="services-bg">
+  <div class="section-label reveal">Serviços</div>
+  <h2 class="section-title reveal">O que posso criar para você</h2>
+  <p class="section-body reveal">Do digital ao impresso, entrego designs que comunicam a essência da sua marca com clareza e impacto visual.</p>
+
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><polyline points="8,21 12,17 16,21"/></svg>
+      </div>
+      <h3>Posts para Redes Sociais</h3>
+      <p>Artes personalizadas para Instagram, Facebook e outras plataformas com foco em engajamento e identidade visual consistente.</p>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      </div>
+      <h3>Identidade Visual</h3>
+      <p>Criação de logotipo, paleta de cores, tipografia e guia de estilo para sua marca se destacar no mercado.</p>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V7.5L14.5 2z"/><polyline points="14,2 14,8 20,8"/></svg>
+      </div>
+      <h3>Flyers & Cartazes</h3>
+      <p>Material para divulgação de eventos, promoções e campanhas com design impactante e comunicação clara.</p>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h5"/></svg>
+      </div>
+      <h3>Cartão de Visita</h3>
+      <p>Design profissional e criativo para cartões físicos e digitais que transmitem credibilidade e organização.</p>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3"/><path d="M7 20.662V19a2 2 0 012-2h6a2 2 0 012 2v1.662"/></svg>
+      </div>
+      <h3>Design para Stories</h3>
+      <p>Templates e artes para stories e reels com apelo visual forte e alinhados à identidade da sua marca.</p>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
+      </div>
+      <h3>Material Impresso</h3>
+      <p>Banners, lonas, folders, cardápios e muito mais — projetos prontos para gráfica com qualidade profissional.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFÓLIO -->
+<section id="portfolio">
+  <div class="portfolio-header">
+    <div>
+      <div class="section-label reveal">Portfólio Visual</div>
+      <h2 class="section-title reveal">Projetos que já entregamos</h2>
+    </div>
+    <a href="https://www.instagram.com/Kaua_barrado_dsgn" target="_blank" class="btn-secondary reveal" style="flex-shrink:0;">
+      Ver todos no Instagram →
+    </a>
+  </div>
+
+  <div class="portfolio-grid">
+    <div class="portfolio-item pi-1 reveal">
+      <div class="portfolio-inner-text">Posts para<br>Desinsetizadora DDC</div>
+      <div class="portfolio-overlay">
+        <div class="portfolio-category">Redes Sociais</div>
+        <div class="portfolio-name">Desinsetizadora DDC — Campanha de Posts</div>
+      </div>
+    </div>
+    <div class="portfolio-item pi-4 reveal">
+      <div class="portfolio-inner-text">Nutrologia<br>Esportiva</div>
+      <div class="portfolio-overlay">
+        <div class="portfolio-category">Redes Sociais</div>
+        <div class="portfolio-name">Dr. Vinícius Zago — Nutrologia</div>
+      </div>
+    </div>
+    <div class="portfolio-item pi-5 reveal">
+      <div class="portfolio-inner-text">Flyer Evento<br>Musical</div>
+      <div class="portfolio-overlay">
+        <div class="portfolio-category">Flyer</div>
+        <div class="portfolio-name">Jumprock Day — JUMP Bar</div>
+      </div>
+    </div>
+    <div class="portfolio-item pi-7 reveal">
+      <div class="portfolio-inner-text">Culto da<br>Virada 2025</div>
+      <div class="portfolio-overlay">
+        <div class="portfolio-category">Flyer</div>
+        <div class="portfolio-name">Evento Religioso — Culto da Virada</div>
+      </div>
+    </div>
+    <div class="portfolio-item pi-3 reveal">
+      <div class="portfolio-inner-text">Espaço Conexão<br>Saúde</div>
+      <div class="portfolio-overlay">
+        <div class="portfolio-category">Cartão de Visita</div>
+        <div class="portfolio-name">Espaço Conexão — Fisioterapia & Psicologia</div>
+      </div>
+    </div>
+    <div class="portfolio-item pi-6 reveal">
+      <div class="portfolio-inner-text">Saúde &<br>Bem-estar</div>
+      <div class="portfolio-overlay">
+        <div class="portfolio-category">Redes Sociais</div>
+        <div class="portfolio-name">Conteúdo educativo — Saúde</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESSO -->
+<section>
+  <div style="text-align: center; margin-bottom: 0;">
+    <div class="section-label reveal">Como trabalho</div>
+    <h2 class="section-title reveal">Do briefing à entrega final</h2>
+    <p class="section-body reveal" style="margin: 0 auto;">Um processo claro e eficiente para você ter tranquilidade do início ao fim.</p>
+  </div>
+
+  <div class="process-steps">
+    <div class="process-step reveal">
+      <div class="step-num">01</div>
+      <h3 class="step-title">Briefing</h3>
+      <p class="step-body">Entendo seus objetivos, público-alvo, referências e identidade da marca antes de começar.</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-num">02</div>
+      <h3 class="step-title">Criação</h3>
+      <p class="step-body">Desenvolvo as artes com foco no objetivo do projeto, qualidade visual e comunicação eficiente.</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-num">03</div>
+      <h3 class="step-title">Revisão</h3>
+      <p class="step-body">Apresento o trabalho e ajustamos juntos até você ficar 100% satisfeito com o resultado.</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-num">04</div>
+      <h3 class="step-title">Entrega</h3>
+      <p class="step-body">Arquivos finais nos formatos corretos, prontos para uso digital, impressão ou publicação.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PACOTES -->
+<section id="pacotes" class="pricing-bg">
+  <div class="section-label reveal">Pacotes de Serviços</div>
+  <h2 class="section-title reveal">Escolha o plano ideal para sua marca</h2>
+  <p class="section-body reveal">Todos os pacotes incluem artes personalizadas e alinhadas à identidade visual da sua marca.</p>
+
+  <div class="pricing-grid">
+    <div class="plan-card reveal">
+      <div class="plan-name">Basic</div>
+      <p class="plan-tagline">Ideal para quem está começando a construir presença digital.</p>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li>2 posts semanais</li>
+        <li>2 stories semanais</li>
+        <li>Artes personalizadas</li>
+        <li>Alinhadas à identidade visual</li>
+      </ul>
+      <a href="https://wa.me/5511937631022?text=Olá Kauã! Tenho interesse no Pacote Basic." class="plan-cta" target="_blank">Solicitar orçamento</a>
+    </div>
+
+    <div class="plan-card reveal">
+      <div class="plan-name">Standard</div>
+      <p class="plan-tagline">Para marcas que querem mais presença nas redes sociais.</p>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li>3 posts semanais</li>
+        <li>3 stories semanais</li>
+        <li>Foco em constância e estética</li>
+        <li>Artes com maior engajamento</li>
+      </ul>
+      <a href="https://wa.me/5511937631022?text=Olá Kauã! Tenho interesse no Pacote Standard." class="plan-cta" target="_blank">Solicitar orçamento</a>
+    </div>
+
+    <div class="plan-card featured reveal">
+      <div class="plan-badge">Mais escolhido</div>
+      <div class="plan-name">Pro</div>
+      <p class="plan-tagline">Para quem busca posicionamento profissional e comunicação estratégica.</p>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li>4 posts semanais</li>
+        <li>4 stories semanais</li>
+        <li>Artes estratégicas</li>
+        <li>Maior foco em comunicação visual</li>
+      </ul>
+      <a href="https://wa.me/5511937631022?text=Olá Kauã! Tenho interesse no Pacote Pro." class="plan-cta cta-green" target="_blank">Solicitar orçamento</a>
+    </div>
+
+    <div class="plan-card reveal">
+      <div class="plan-name">Premium</div>
+      <p class="plan-tagline">Pacote completo para marcas que querem se destacar de verdade.</p>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li>5 posts semanais</li>
+        <li>5 stories semanais</li>
+        <li>Copy para legenda dos posts</li>
+        <li>Pronto para publicação</li>
+      </ul>
+      <a href="https://wa.me/5511937631022?text=Olá Kauã! Tenho interesse no Pacote Premium." class="plan-cta" target="_blank">Solicitar orçamento</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-section">
+  <h2 class="reveal">Pronto para transformar<br>sua marca?</h2>
+  <p class="reveal">Vamos criar algo extraordinário juntos. Solicite um orçamento personalizado hoje e dê o próximo passo para a sua marca se destacar.</p>
+  <div class="cta-actions reveal">
+    <a href="https://wa.me/5511937631022?text=Olá Kauã! Quero solicitar um orçamento para design gráfico." class="btn-whatsapp" target="_blank">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      Falar no WhatsApp
+    </a>
+    <a href="https://www.instagram.com/Kaua_barrado_dsgn" target="_blank" class="btn-secondary">
+      Ver no Instagram
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">KAUÂ <span>BARRADO</span></div>
+  <div class="footer-links">
+    <a href="https://wa.me/5511937631022" target="_blank">WhatsApp</a>
+    <a href="https://www.instagram.com/Kaua_barrado_dsgn" target="_blank">Instagram</a>
+    <a href="#pacotes">Pacotes</a>
+  </div>
+  <div class="footer-copy">© 2025 Kauã Barrado — Designer Gráfico & Digital</div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
